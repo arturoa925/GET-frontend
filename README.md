@@ -13,7 +13,7 @@ A quiet place for developers to **learn in public** — share insights, snippets
 
 ## Pair with the backend
 
-This app talks to [GET-backend](https://github.com/kalisurf3r/GET-backend) (local `get-backend` on port `3004`). Run both together.
+This app talks to [GET-backend](https://github.com/arturoa925/GET-backend) (local `get-backend` on port `3004`). Run both together.
 
 | Environment | API base |
 | ----------- | -------- |
@@ -48,4 +48,4 @@ Open [http://localhost:5173](http://localhost:5173).
 
 ## Help
 
-Reach out via the email on my [GitHub profile](https://github.com/kalisurf3r).
+Reach out via the email on my [GitHub profile](https://github.com/arturoa925).
