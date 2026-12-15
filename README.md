@@ -6,13 +6,14 @@ A quiet place for developers to **learn in public** — share insights, snippets
 
 - **Public feed** — sort by Latest or Top; filter by For you, Following, or Topics
 - **Compose** — multi-page insights with layouts, markdown, topics, and optional polls
+- **Topics** — curated full-stack, AI, and iOS presets; custom tags allowed per post only
 - **Profiles** — public profiles, activity, follow with email alerts, settings
 - **Auth** — email signup/login, plus **Google** and **GitHub**
 - **Social** — likes, comments, and poll votes (signed-in users only)
 
 ## Pair with the backend
 
-This app talks to [GET-backend](https://github.com/kalisurf3r/GET-backend) (or your local `get-backend`). Run both together.
+This app talks to [GET-backend](https://github.com/kalisurf3r/GET-backend) (local `get-backend` on port `3004`). Run both together.
 
 | Environment | API base |
 | ----------- | -------- |
