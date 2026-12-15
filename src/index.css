@@ -2,7 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
+@layer base {
+  html {
     scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch; /* Enables smooth scrolling for touch devices */
+    -webkit-overflow-scrolling: touch;
   }
+
+  body {
+    @apply bg-canvas text-ink font-body antialiased;
+    @apply dark:bg-canvas-dark dark:text-ink-dark;
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-ink dark:text-ink-dark;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-3xl px-3 sm:px-5;
+  }
+
+  .page-container-wide {
+    @apply mx-auto w-full max-w-[1280px] px-3 sm:px-4 lg:px-5;
+  }
+
+  /* Comfortable single-column reading width for insight lists */
+  .reading-column {
+    @apply mx-auto w-full max-w-[720px];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-accent/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas dark:focus-visible:ring-offset-canvas-dark;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-md border border-line px-4 py-2 text-sm font-medium text-ink transition-colors duration-200 hover:bg-ink/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/30 dark:border-line-dark dark:text-ink-dark dark:hover:bg-ink-dark/5;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-medium text-muted transition-colors duration-200 hover:border-ink/30 hover:text-ink dark:border-line-dark dark:text-muted-dark dark:hover:border-ink-dark/40 dark:hover:text-ink-dark;
+  }
+
+  .chip-active {
+    @apply border-accent-soft/40 bg-accent-soft/10 text-accent-soft hover:border-accent-soft hover:text-accent-soft dark:border-accent-soft/50 dark:bg-accent-soft/15 dark:text-accent-soft;
+  }
+
+  .input-field {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2 text-ink placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 dark:border-line-dark dark:bg-canvas-dark dark:text-ink-dark dark:placeholder:text-muted-dark;
+  }
+
+  .surface-panel {
+    @apply rounded-lg border border-line bg-white dark:border-line-dark dark:bg-canvas-dark;
+  }
+
+  .modal-surface {
+    @apply rounded-lg border border-line bg-canvas p-6 text-ink shadow-lg dark:border-line-dark dark:bg-canvas-dark dark:text-ink-dark;
+  }
+}
+
+@layer components {
+  .post-layout-article-lead::first-letter {
+    float: left;
+    margin: 0.1em 0.12em 0 0;
+    font-family: var(--font-display, ui-serif, Georgia, serif);
+    font-size: 3.1em;
+    font-weight: 600;
+    line-height: 0.85;
+    color: theme("colors.accent");
+  }
+}
+
+@layer utilities {
+  .animate-delay-1 {
+    animation-delay: 60ms;
+  }
+  .animate-delay-2 {
+    animation-delay: 120ms;
+  }
+  .animate-delay-3 {
+    animation-delay: 180ms;
+  }
+  .animate-delay-4 {
+    animation-delay: 240ms;
+  }
+  .animate-delay-5 {
+    animation-delay: 300ms;
+  }
+}

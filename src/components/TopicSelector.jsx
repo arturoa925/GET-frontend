@@ -1,32 +1,10 @@
 import { useState } from "react";
-// * Component to select topics upon user registration
+import Chip from "./ui/Chip";
+import { TOPICS } from "../lib/topics";
+
 const TopicSelector = ({ setTopics }) => {
   const [selectedTopics, setSelectedTopics] = useState([]);
 
-  const topics = [
-    "React",
-    "JavaScript",
-    "Node",
-    "CSS",
-    "HTML",
-    "Python",
-    "Data Structures",
-    "Algorithms",
-    "TypeScript",
-    "GraphQL",
-    "Redux",
-    "Vue",
-    "Angular",
-    "Next.js",
-    "Express",
-    "MongoDB",
-    "SQL",
-    "NoSQL",
-    "Web Security",
-    "Testing",
-  ];
-
-  // * function to handle topic change
   const handleTopicChange = (topic) => {
     let updatedTopics;
     if (selectedTopics.includes(topic)) {
@@ -35,26 +13,22 @@ const TopicSelector = ({ setTopics }) => {
       updatedTopics = [...selectedTopics, topic];
     }
     setSelectedTopics(updatedTopics);
-    setTopics(updatedTopics); // * update the parent component
+    setTopics(updatedTopics);
   };
 
   return (
-    <div className="flex flex-wrap gap-4 mt-6 justify-center">
-      {topics.map((topic) => (
-        <button
-          type="button"
+    <div className="flex flex-wrap gap-2">
+      {TOPICS.map((topic) => (
+        <Chip
           key={topic}
-          className={`px-6 py-3 font-semibold text-lg sm:text-xl md:text-2xl rounded-full shadow-lg transition-transform duration-300 ${
-            selectedTopics.includes(topic)
-              ? "bg-green-600 text-white hover:bg-green-500 hover:scale-110"
-              : "bg-gray-300 text-gray-800 hover:bg-green-600 hover:scale-105"
-          }`}
+          active={selectedTopics.includes(topic)}
           onClick={() => handleTopicChange(topic)}
         >
           {topic}
-        </button>
+        </Chip>
       ))}
     </div>
   );
 };
+
 export default TopicSelector;

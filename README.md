@@ -1,33 +1,50 @@
 # GET
 
-<img width="1051" alt="Screenshot 2025-02-12 at 1 44 47 PM" src="https://github.com/user-attachments/assets/79fa9bb0-67d6-4698-a553-eded6e7b7a99" />
+A quiet place for developers to **learn in public** — share insights, snippets, links, and polls with the community.
 
-### The app is a platform for devs to share tips, code snippets, or links to any good resources.
+## Features
 
-## Description
+- **Public feed** — sort by Latest or Top; filter by For you, Following, or Topics
+- **Compose** — multi-page insights with layouts, markdown, topics, and optional polls
+- **Profiles** — public profiles, activity, follow with email alerts, settings
+- **Auth** — email signup/login, plus **Google** and **GitHub**
+- **Social** — likes, comments, and poll votes (signed-in users only)
 
-I was inspired by Stack Overflow and Reddit. I wanted to build an app that could be used by Developers every day. To share and to help are my wishes. Feel free to 
-share code snippets, share helpful links found from around the web, and help other developers. 
+## Pair with the backend
 
-## Getting Started 
+This app talks to [GET-backend](https://github.com/kalisurf3r/GET-backend) (or your local `get-backend`). Run both together.
 
-The only requirement here is Visual Studio Code ~ VS Code
+| Environment | API base |
+| ----------- | -------- |
+| Local | `http://127.0.0.1:3004` |
+| Production | `https://get-backend.onrender.com` |
 
-## Installation 
+Configured in `src/components/Config.jsx`.
 
-1. ``npm i``
+## Setup
 
-All dependencies are present in the package.json
+```bash
+npm i
+npm run dev
+```
 
-## ***To Note*** 
+Open [http://localhost:5173](http://localhost:5173).
 
-### This needs to be ran and paired with its back-end counterpart 
+### Scripts
 
-## How to Run
+| Command | What it does |
+| ------- | ------------ |
+| `npm run dev` | Vite dev server |
+| `npm run build` | Production build |
+| `npm run preview` | Preview the production build |
 
-1. ``npm run dev``
+## Auth notes
+
+- Guests can browse the feed and profiles.
+- Commenting, liking, voting, and publishing require an account.
+- First-time Google/GitHub sign-in can optionally pick interests before entering the feed.
+- OAuth is handled by the backend (`/auth/google`, `/auth/github`).
 
 ## Help
 
-Reach out to my email, posted on my Github profile page. 
-
+Reach out via the email on my [GitHub profile](https://github.com/kalisurf3r).

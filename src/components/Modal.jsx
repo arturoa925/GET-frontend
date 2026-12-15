@@ -1,22 +1,21 @@
 import ReactDOM from "react-dom";
 
-function Modal({ isOpen, onClose, children, style }) {
+function Modal({ isOpen, onClose, children }) {
   if (!isOpen) return null;
 
   return ReactDOM.createPortal(
     <div
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9998]"
-      onClick={onClose} // Closes the modal when clicking outside
+      className="fixed inset-0 z-[9998] flex items-center justify-center bg-ink/50 p-4 dark:bg-black/70"
+      onClick={onClose}
     >
       <div
-        className="relative p-6 rounded shadow-lg z-[9999]"
-        style={style}
-        onClick={(e) => e.stopPropagation()} // Prevents closing when clicking inside
+        className="modal-surface relative z-[9999] w-full max-w-lg animate-fade-up"
+        onClick={(e) => e.stopPropagation()}
       >
         {children}
       </div>
     </div>,
-    document.getElementById("modal-root") // Ensures modal is rendered at the root level
+    document.getElementById("modal-root")
   );
 }
 

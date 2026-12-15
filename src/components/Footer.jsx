@@ -1,22 +1,20 @@
 function Footer() {
-  const styles = {
-    fontFamily: "Roboto Condensed, Roboto, sans-serif",
-  };
-
   return (
-    <footer
-      className="w-full py-6 bg-gradient-to-r from-slate-600 to-slate-800 text-white font-medium shadow-lg"
-      style={styles}
-    >
-      <p className="ml-6 text-base md:text-lg">
-        © GET. All Rights Reserved. &nbsp;
-        <span
-          className="italic underline cursor-pointer hover:text-blue-400 transition-colors duration-300"
-          onClick={() => window.open("https://github.com/kalisurf3r/GET-frontend", "_blank")}
+    <footer className="border-t border-line py-8 dark:border-line-dark">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p className="font-display text-sm font-medium text-ink dark:text-ink-dark">
+          © GET
+        </p>
+        <button
+          type="button"
+          className="text-left text-sm text-muted transition-colors hover:text-accent dark:text-muted-dark"
+          onClick={() =>
+            window.open("https://github.com/kalisurf3r/GET-frontend", "_blank")
+          }
         >
-          For More
-        </span>
-      </p>
+          Source on GitHub
+        </button>
+      </div>
     </footer>
   );
 }

@@ -1,6 +1,5 @@
-
 const BASE_URL =
-  process.env.NODE_ENV === "production"
+  import.meta.env.PROD
     ? "https://get-backend.onrender.com"
-    : "http://localhost:3004";
+    : "http://127.0.0.1:3004";
 export default BASE_URL;

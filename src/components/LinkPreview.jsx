@@ -1,35 +1,37 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import BASE_URL from "./Config";
 
-const LinkPreview = ({ url, endpoint = `${BASE_URL}/posts/proxy/preview`, className = "" }) => {
+const LinkPreview = ({
+  url,
+  endpoint = `${BASE_URL}/posts/proxy/preview`,
+  className = "",
+}) => {
   const [linkPreview, setLinkPreview] = useState(null);
-  const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (!url) {
-      setError("No URL provided.");
       return;
     }
 
     const fetchPreview = async () => {
       setIsLoading(true);
       try {
-        console.log("Fetching preview for URL:", url);
-        const response = await fetch(`${endpoint}?url=${encodeURIComponent(url)}`);
+        const response = await fetch(
+          `${endpoint}?url=${encodeURIComponent(url)}`
+        );
 
         if (!response.ok) {
-          throw new Error(`Failed to fetch preview. Status: ${response.status}`);
+          throw new Error(
+            `Failed to fetch preview. Status: ${response.status}`
+          );
         }
 
         const preview = await response.json();
         setLinkPreview(preview);
-        setError(null);
-        console.log("Preview data:", preview);
       } catch (err) {
         console.error("Error fetching link preview:", err);
         setLinkPreview(null);
-        setError("Failed to fetch preview.");
       } finally {
         setIsLoading(false);
       }
@@ -39,36 +41,42 @@ const LinkPreview = ({ url, endpoint = `${BASE_URL}/posts/proxy/preview`, classN
   }, [url, endpoint]);
 
   if (isLoading) {
-    return <p className="text-gray-400">Loading preview...</p>;
+    return (
+      <p className="text-xs text-muted dark:text-muted-dark">Loading preview…</p>
+    );
   }
 
-  // if (error) {
-  //   return <p className="text-red-500">{error}</p>;
-  // }
-
   if (!linkPreview) {
-    return null; 
+    return null;
   }
 
   return (
-    <div className={`link-preview ${className} mt-4 p-2 bg-gray-800 rounded-lg shadow-lg`}>
-      <h3 className="text-base font-semibold mb-1 text-gray-100">{linkPreview.title}</h3>
+    <div
+      className={`surface-panel overflow-hidden p-3 ${className}`.trim()}
+    >
+      <h3 className="text-sm font-medium text-ink dark:text-ink-dark">
+        {linkPreview.title}
+      </h3>
       {linkPreview.images && linkPreview.images.length > 0 && (
         <img
           src={linkPreview.images[0]}
           alt={linkPreview.title}
-          className="w-3/4 h-auto rounded-md mb-2 mx-auto"
+          className="mt-2 max-h-40 w-full rounded object-cover"
         />
       )}
       <a
         href={linkPreview.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-blue-400 hover:text-blue-500 underline text-lg"
+        className="mt-2 inline-block text-sm text-accent hover:underline"
       >
-        Visit Site
+        Visit link
       </a>
-      <p className="text-gray-400 text-lg mt-2">{linkPreview.description}</p>
+      {linkPreview.description && (
+        <p className="mt-2 text-xs text-muted dark:text-muted-dark">
+          {linkPreview.description}
+        </p>
+      )}
     </div>
   );
 };

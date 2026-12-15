@@ -1,0 +1,32 @@
+/** Shared interest / compose / filter topic chips — full stack, AI, and iOS. */
+export const TOPICS = [
+  "React",
+  "AI",
+  "iOS",
+  "Next.js",
+  "LLMs",
+  "Swift",
+  "TypeScript",
+  "Prompt Engineering",
+  "SwiftUI",
+  "Node",
+  "RAG",
+  "UIKit",
+  "PostgreSQL",
+  "Agents",
+  "Xcode",
+  "APIs",
+  "OpenAI",
+  "Core Data",
+  "Auth",
+  "Claude",
+  "Combine",
+  "DevOps",
+  "ML",
+  "App Store",
+  "Testing",
+  "Vector DBs",
+  "DX",
+];
+
+export default TOPICS;

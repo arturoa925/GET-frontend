@@ -1,33 +1,44 @@
-/* Modal Backdrop */
 .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 9998;
-  }
-  
-  /* Modal Content */
-  .modal-content {
-    position: fixed;
-    max-height: 90vh;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.55);
+  z-index: 9998;
+}
+
+.modal-content {
+  position: fixed;
+  max-height: 90vh;
   overflow-y: auto;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: white;
-    border-radius: 8px;
-    padding: 20px;
-    z-index: 9999;
-    max-width: 500px;
-    width: 100%;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fafafa;
+  color: #0a0a0a;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 24px;
+  z-index: 9999;
+  max-width: 500px;
+  width: calc(100% - 2rem);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10000;
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  .modal-backdrop {
+    background: rgba(0, 0, 0, 0.7);
   }
-  
-  /* Close Button */
-  .modal-close {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    z-index: 10000;
-    cursor: pointer;
+
+  .modal-content {
+    background: #0a0a0a;
+    color: #fafafa;
+    border-color: #262626;
   }
+}
